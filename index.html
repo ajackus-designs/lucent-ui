@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucent UI — Apple Glass Design System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="glassui.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['-apple-system','SF Pro Display','Inter','system-ui','sans-serif'] },
+          colors: { primary: '#6366f1', secondary: '#8b5cf6', accent: '#06b6d4' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: var(--font-sans); }
+    .hero-bg {
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,0.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,92,246,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 40% at 10% 90%, rgba(6,182,212,0.10) 0%, transparent 60%),
+                  linear-gradient(160deg, #f8faff 0%, #f0f4ff 40%, #f5f0ff 70%, #f8fcff 100%);
+    }
+    .dark body { background: #080814; }
+    .dark .hero-bg {
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,0.25) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,92,246,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 40% at 10% 90%, rgba(6,182,212,0.12) 0%, transparent 60%),
+                  linear-gradient(160deg, #080814 0%, #0c0c1e 40%, #0a0818 70%, #08101a 100%);
+    }
+    .grid-bg {
+      background-image: linear-gradient(rgba(99,102,241,0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(99,102,241,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .dark .grid-bg {
+      background-image: linear-gradient(rgba(99,102,241,0.1) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(99,102,241,0.1) 1px, transparent 1px);
+    }
+    .feature-card { transition: all 0.35s cubic-bezier(0.34,1.1,0.64,1); }
+    .feature-card:hover { transform: translateY(-6px) scale(1.01); }
+    .hero-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); pointer-events: none; opacity: 0.45;
+    }
+    .dark .hero-blob { opacity: 0.3; }
+    .nav-link { transition: color 0.2s; }
+    .nav-link:hover { color: #6366f1; }
+    .preview-window {
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(99,102,241,0.12), 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .dark .preview-window {
+      background: rgba(15,15,35,0.6);
+      border-color: rgba(255,255,255,0.1);
+    }
+    .stat-num { font-feature-settings: 'tnum'; }
+    @keyframes heroFloat {
+      0%,100%{transform:translateY(0) rotate(-1deg)}
+      50%{transform:translateY(-16px) rotate(1deg)}
+    }
+    @keyframes heroFloat2 {
+      0%,100%{transform:translateY(0) rotate(2deg)}
+      50%{transform:translateY(-10px) rotate(-1deg)}
+    }
+    .hf1 { animation: heroFloat 5s ease-in-out infinite; }
+    .hf2 { animation: heroFloat2 4s ease-in-out infinite 0.8s; }
+    .hf3 { animation: heroFloat 6s ease-in-out infinite 1.5s; }
+  </style>
+</head>
+<body class="hero-bg min-h-screen overflow-x-hidden">
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║          NAVBAR              ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<nav class="glass-navbar fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="index.html" class="flex items-center gap-2.5 no-underline">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="white" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <span class="font-bold text-lg tracking-tight text-gradient">Lucent UI</span>
+    </a>
+    <!-- Nav links -->
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600 dark:text-gray-300">
+      <a href="docs.html" class="nav-link dark:hover:text-indigo-400">Docs</a>
+      <a href="docs.html#components" class="nav-link dark:hover:text-indigo-400">Components</a>
+      <a href="docs.html#utilities" class="nav-link dark:hover:text-indigo-400">Utilities</a>
+      <a href="docs.html#theming" class="nav-link dark:hover:text-indigo-400">Theming</a>
+    </div>
+    <!-- Actions -->
+    <div class="flex items-center gap-3">
+      <button onclick="toggleDark()" class="glass-btn glass-btn-sm" title="Toggle dark mode">
+        <span id="darkIcon">🌙</span>
+      </button>
+      <a href="docs.html" class="glass-btn glass-btn-primary glass-btn-sm hidden sm:inline-flex">Get Started →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║           HERO               ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section class="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden grid-bg">
+  <!-- Blobs -->
+  <div class="hero-blob w-96 h-96" style="top:-80px;left:-120px;background:radial-gradient(circle,rgba(99,102,241,0.4),transparent)"></div>
+  <div class="hero-blob w-80 h-80" style="bottom:0;right:-80px;background:radial-gradient(circle,rgba(139,92,246,0.35),transparent)"></div>
+  <div class="hero-blob w-64 h-64" style="top:30%;left:60%;background:radial-gradient(circle,rgba(6,182,212,0.25),transparent)"></div>
+
+  <div class="max-w-7xl mx-auto px-6 w-full">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left: Text -->
+      <div class="space-y-8 fade-in-up">
+        <div class="inline-flex items-center gap-2 glass-badge text-indigo-600 dark:text-indigo-400 border-indigo-200/40">
+          <span class="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></span>
+          Premium UI System
+        </div>
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white">
+          UI so clear,<br/>
+          <span class="text-gradient">it disappears.</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-500 dark:text-gray-400 max-w-lg leading-relaxed">
+          A production-ready Apple Glass UI framework. Glassmorphism, ultra-clean components, and buttery-smooth interactions — inspired by macOS and iOS.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="docs.html" class="glass-btn glass-btn-primary glass-btn-lg shadow-glow">
+            Get Started →
+          </a>
+          <a href="docs.html#components" class="glass-btn glass-btn-lg">
+            Browse Components
+          </a>
+        </div>
+        <!-- Stats -->
+        <div class="flex flex-wrap gap-8 pt-4">
+          <div>
+            <div class="text-3xl font-bold stat-num text-gradient">50+</div>
+            <div class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Components</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold stat-num text-gradient">100%</div>
+            <div class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Responsive</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold stat-num text-gradient">Dark</div>
+            <div class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Mode Ready</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Floating UI Cards -->
+      <div class="relative h-[520px] hidden lg:block fade-in-up delay-200">
+        <!-- Main card -->
+        <div class="hf1 absolute top-8 left-8 right-8 glass-card p-6 space-y-4" style="backdrop-filter:blur(32px)">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="glass-avatar glass-avatar-md" style="background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(139,92,246,0.3))">LU</div>
+              <div>
+                <div class="font-semibold text-sm text-gray-800 dark:text-white">Dashboard Overview</div>
+                <div class="text-xs text-gray-400">Updated just now</div>
+              </div>
+            </div>
+            <span class="glass-badge text-green-600 border-green-200/40 bg-green-50/30">Active</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="glass-stat-card text-center">
+              <div class="text-2xl font-bold text-gradient">2.4k</div>
+              <div class="text-xs text-gray-400 mt-0.5">Users</div>
+            </div>
+            <div class="glass-stat-card text-center">
+              <div class="text-2xl font-bold" style="color:#10b981">↑ 18%</div>
+              <div class="text-xs text-gray-400 mt-0.5">Growth</div>
+            </div>
+            <div class="glass-stat-card text-center">
+              <div class="text-2xl font-bold text-gradient">98%</div>
+              <div class="text-xs text-gray-400 mt-0.5">Uptime</div>
+            </div>
+          </div>
+          <!-- Progress -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs text-gray-400"><span>Deployment</span><span>78%</span></div>
+            <div class="glass-progress"><div class="glass-progress-bar" style="width:78%"></div></div>
+          </div>
+        </div>
+        <!-- Floating button card -->
+        <div class="hf2 absolute bottom-24 left-0 glass-card p-4 w-52" style="backdrop-filter:blur(28px)">
+          <div class="text-xs text-gray-400 mb-3 font-medium">Quick Actions</div>
+          <div class="flex flex-col gap-2">
+            <button class="glass-btn glass-btn-primary glass-btn-sm w-full justify-center">New Report</button>
+            <button class="glass-btn glass-btn-sm w-full justify-center">Export Data</button>
+          </div>
+        </div>
+        <!-- Toast card -->
+        <div class="hf3 absolute bottom-8 right-0 glass-toast" style="font-size:13px">
+          <div class="w-5 h-5 rounded-full flex items-center justify-center text-white text-xs" style="background:#10b981;flex-shrink:0">✓</div>
+          Deployment successful!
+        </div>
+        <!-- Toggle card -->
+        <div class="hf1 absolute top-0 right-0 glass-card p-4 w-44" style="animation-delay:0.8s;backdrop-filter:blur(28px)">
+          <div class="text-xs text-gray-400 mb-3 font-medium">Notifications</div>
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gray-600 dark:text-gray-300">Email</span>
+              <div class="glass-toggle on"><div class="glass-toggle-thumb"></div></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gray-600 dark:text-gray-300">Push</span>
+              <div class="glass-toggle"><div class="glass-toggle-thumb"></div></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gray-600 dark:text-gray-300">SMS</span>
+              <div class="glass-toggle on"><div class="glass-toggle-thumb"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║          FEATURES            ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 scroll-reveal">
+      <span class="glass-badge text-indigo-600 dark:text-indigo-400 mb-4 inline-flex">Why Lucent UI</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mt-4 mb-5 tracking-tight">
+        Built for the <span class="text-gradient">modern web</span>
+      </h2>
+      <p class="text-gray-500 dark:text-gray-400 text-lg max-w-xl mx-auto">Everything you need to build stunning glass interfaces — from atoms to full page layouts.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Feature 1 -->
+      <div class="glass-card feature-card p-7 scroll-reveal">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-5 shadow-glow" style="background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(139,92,246,0.2));border:1px solid rgba(99,102,241,0.25)">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#6366f1" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-gray-900 dark:text-white mb-2">50+ Components</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Every component from buttons to data tables — all built with glass morphism and zero compromises.</p>
+      </div>
+      <!-- Feature 2 -->
+      <div class="glass-card feature-card p-7 scroll-reveal delay-100">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-5 shadow-glow-purple" style="background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(6,182,212,0.2));border:1px solid rgba(139,92,246,0.25)">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#8b5cf6" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-gray-900 dark:text-white mb-2">Smooth Interactions</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Fluid 300ms transitions, hover scales, and blur intensification that feels genuinely native.</p>
+      </div>
+      <!-- Feature 3 -->
+      <div class="glass-card feature-card p-7 scroll-reveal delay-200">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-5 shadow-glow-cyan" style="background:linear-gradient(135deg,rgba(6,182,212,0.2),rgba(99,102,241,0.2));border:1px solid rgba(6,182,212,0.25)">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#06b6d4" stroke-width="2"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-gray-900 dark:text-white mb-2">Dark Mode First</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Automatic dark glass theme with persisted preference and instant toggle — no flash.</p>
+      </div>
+      <!-- Feature 4 -->
+      <div class="glass-card feature-card p-7 scroll-reveal delay-100">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(6,182,212,0.2));border:1px solid rgba(16,185,129,0.25)">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#10b981" stroke-width="2"><path d="M12 18h.01M8 21h8a2 2 0 002-2v-1a6 6 0 00-12 0v1a2 2 0 002 2z"/><path d="M12 12a4 4 0 100-8 4 4 0 000 8z"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-gray-900 dark:text-white mb-2">CSS Variables</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Fully themeable via CSS custom properties — blur levels, colors, spacing. One file to rule them all.</p>
+      </div>
+      <!-- Feature 5 -->
+      <div class="glass-card feature-card p-7 scroll-reveal delay-200">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(239,68,68,0.2));border:1px solid rgba(245,158,11,0.25)">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#f59e0b" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-gray-900 dark:text-white mb-2">Tailwind Powered</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Built on Tailwind CSS with a thin glass utility layer. Use any Tailwind class alongside our system.</p>
+      </div>
+      <!-- Feature 6 -->
+      <div class="glass-card feature-card p-7 scroll-reveal delay-300">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-5" style="background:linear-gradient(135deg,rgba(239,68,68,0.2),rgba(99,102,241,0.2));border:1px solid rgba(239,68,68,0.25)">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#ef4444" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg text-gray-900 dark:text-white mb-2">Mobile First</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Blur performs well on mobile. All components are responsive with sm, md, lg, xl breakpoints baked in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║       COMPONENT PREVIEW      ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 scroll-reveal">
+      <span class="glass-badge text-indigo-600 dark:text-indigo-400 mb-4 inline-flex">Components</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mt-4 mb-5 tracking-tight">
+        Everything you need, <span class="text-gradient">ready to use</span>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- Buttons preview -->
+      <div class="preview-window p-8 scroll-reveal">
+        <div class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-5 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Buttons
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button class="glass-btn glass-btn-primary">Primary</button>
+          <button class="glass-btn">Default</button>
+          <button class="glass-btn glass-btn-outline">Outline</button>
+          <button class="glass-btn glass-btn-success glass-btn-sm">Success</button>
+          <button class="glass-btn glass-btn-danger glass-btn-sm">Danger</button>
+          <button class="glass-btn glass-btn-sm" disabled>Disabled</button>
+        </div>
+        <div class="mt-5 glass-divider"></div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="glass-badge text-indigo-600">Badge</span>
+          <span class="glass-badge text-green-600">Active</span>
+          <span class="glass-badge text-orange-500">Pending</span>
+          <span class="glass-chip">Chip ✕</span>
+        </div>
+      </div>
+
+      <!-- Forms preview -->
+      <div class="preview-window p-8 scroll-reveal delay-100">
+        <div class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-5 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-purple-500"></span> Forms
+        </div>
+        <div class="space-y-3">
+          <input class="glass-input" placeholder="Email address" type="email" />
+          <input class="glass-input" placeholder="Password" type="password" />
+          <div class="flex items-center gap-3">
+            <div class="glass-toggle on cursor-pointer" onclick="this.classList.toggle('on')"><div class="glass-toggle-thumb"></div></div>
+            <span class="text-sm text-gray-600 dark:text-gray-300">Enable notifications</span>
+          </div>
+          <button class="glass-btn glass-btn-primary w-full justify-center">Sign In →</button>
+        </div>
+      </div>
+
+      <!-- Data Display preview -->
+      <div class="preview-window p-8 scroll-reveal delay-200">
+        <div class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-5 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-cyan-500"></span> Data Display
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="glass-avatar glass-avatar-md">JD</div>
+            <div>
+              <div class="font-medium text-sm text-gray-800 dark:text-white">Jane Doe</div>
+              <div class="text-xs text-gray-400">Product Designer</div>
+            </div>
+            <span class="ml-auto glass-badge text-green-600">Online</span>
+          </div>
+          <div class="glass-divider"></div>
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Progress</span><span>64%</span></div>
+            <div class="glass-progress"><div class="glass-progress-bar" style="width:64%"></div></div>
+          </div>
+          <div class="flex gap-2 mt-2">
+            <div class="glass-stat-card flex-1 text-center py-3">
+              <div class="font-bold text-gradient">142</div>
+              <div class="text-xs text-gray-400">Tasks</div>
+            </div>
+            <div class="glass-stat-card flex-1 text-center py-3">
+              <div class="font-bold text-gradient">98%</div>
+              <div class="text-xs text-gray-400">Done</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║     INSTALLATION SNIPPET     ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section class="py-24 px-6">
+  <div class="max-w-3xl mx-auto text-center scroll-reveal">
+    <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">Start in <span class="text-gradient">30 seconds</span></h2>
+    <p class="text-gray-500 dark:text-gray-400 mb-10 text-lg">Drop two lines into your HTML and you're ready to build.</p>
+    <div class="code-block text-left relative">
+      <button class="code-copy-btn" onclick="copyInstall(this)">Copy</button>
+      <pre><code><span style="color:#94a3b8">&lt;!-- 1. Tailwind CSS --&gt;</span>
+<span style="color:#7dd3fc">&lt;script</span> <span style="color:#86efac">src</span>=<span style="color:#fca5a5">"https://cdn.tailwindcss.com"</span><span style="color:#7dd3fc">&gt;&lt;/script&gt;</span>
+
+<span style="color:#94a3b8">&lt;!-- 2. Lucent UI Glass System --&gt;</span>
+<span style="color:#7dd3fc">&lt;link</span> <span style="color:#86efac">rel</span>=<span style="color:#fca5a5">"stylesheet"</span> <span style="color:#86efac">href</span>=<span style="color:#fca5a5">"glassui.css"</span><span style="color:#7dd3fc">&gt;</span>
+
+<span style="color:#94a3b8">&lt;!-- Now use any class --&gt;</span>
+<span style="color:#7dd3fc">&lt;button</span> <span style="color:#86efac">class</span>=<span style="color:#fca5a5">"glass-btn glass-btn-primary"</span><span style="color:#7dd3fc">&gt;</span>
+  Hello, Glass!
+<span style="color:#7dd3fc">&lt;/button&gt;</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║       DOCK PREVIEW           ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section class="py-20 px-6">
+  <div class="max-w-4xl mx-auto scroll-reveal">
+    <div class="preview-window p-10">
+      <div class="text-center mb-8">
+        <span class="glass-badge text-indigo-600 dark:text-indigo-400">macOS Dock</span>
+        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mt-3 mb-2">Glass Dock Component</h3>
+        <p class="text-gray-400 text-sm">Hover items to see the magnification effect</p>
+      </div>
+      <div class="flex justify-center">
+        <div class="glass-dock">
+          <div class="dock-item" title="Finder">🗂️</div>
+          <div class="dock-item" title="Terminal">⌨️</div>
+          <div class="dock-item" title="Browser">🌐</div>
+          <div class="dock-item" title="Messages">💬</div>
+          <div class="dock-item" title="Music">🎵</div>
+          <div class="dock-item" title="Settings">⚙️</div>
+          <div class="mx-1 w-px self-stretch" style="background:rgba(255,255,255,0.3)"></div>
+          <div class="dock-item" title="Trash">🗑️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║           CTA                ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<section class="py-28 px-6">
+  <div class="max-w-3xl mx-auto text-center scroll-reveal">
+    <div class="glass-card p-14" style="background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(139,92,246,0.10),rgba(6,182,212,0.08));backdrop-filter:blur(40px)">
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-5 tracking-tight">
+        Build <span class="text-gradient">something beautiful</span> today
+      </h2>
+      <p class="text-gray-500 dark:text-gray-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+        50+ components, full dark mode, CSS variables, complete documentation. Everything you need to ship a premium glass UI.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="docs.html" class="glass-btn glass-btn-primary glass-btn-xl shadow-glow">
+          Browse the Docs →
+        </a>
+        <a href="docs.html#components" class="glass-btn glass-btn-xl">
+          View Components
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║          FOOTER              ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<footer class="glass-navbar border-t border-b-0 py-12 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-10 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="white" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="font-bold text-gradient">Lucent UI</span>
+        </div>
+        <p class="text-sm text-gray-400 leading-relaxed">Apple Glass Design System for the modern web. Beautiful, accessible, production-ready.</p>
+      </div>
+      <div>
+        <div class="font-semibold text-sm text-gray-700 dark:text-gray-200 mb-4">Framework</div>
+        <div class="space-y-2.5 text-sm text-gray-500 dark:text-gray-400">
+          <div><a href="docs.html" class="hover:text-indigo-500 transition-colors">Getting Started</a></div>
+          <div><a href="docs.html#installation" class="hover:text-indigo-500 transition-colors">Installation</a></div>
+          <div><a href="docs.html#theming" class="hover:text-indigo-500 transition-colors">Theming</a></div>
+          <div><a href="docs.html#utilities" class="hover:text-indigo-500 transition-colors">Utilities</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="font-semibold text-sm text-gray-700 dark:text-gray-200 mb-4">Components</div>
+        <div class="space-y-2.5 text-sm text-gray-500 dark:text-gray-400">
+          <div><a href="docs.html#buttons" class="hover:text-indigo-500 transition-colors">Buttons</a></div>
+          <div><a href="docs.html#cards" class="hover:text-indigo-500 transition-colors">Cards</a></div>
+          <div><a href="docs.html#modal" class="hover:text-indigo-500 transition-colors">Modals</a></div>
+          <div><a href="docs.html#navbar" class="hover:text-indigo-500 transition-colors">Navigation</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="font-semibold text-sm text-gray-700 dark:text-gray-200 mb-4">Resources</div>
+        <div class="space-y-2.5 text-sm text-gray-500 dark:text-gray-400">
+          <div><a href="glassui.css" class="hover:text-indigo-500 transition-colors">Download CSS</a></div>
+          <div><a href="docs.html#customization" class="hover:text-indigo-500 transition-colors">Customization</a></div>
+          <div><a href="docs.html#typography" class="hover:text-indigo-500 transition-colors">Typography</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="glass-divider mb-6"></div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+      <span>© 2025 Lucent UI. Apple Glass Design System.</span>
+      <span>Built with Tailwind CSS · Zero dependencies</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Dark mode
+  function toggleDark() {
+    const html = document.documentElement;
+    const isDark = html.classList.toggle('dark');
+    document.getElementById('darkIcon').textContent = isDark ? '☀️' : '🌙';
+    localStorage.setItem('lucentDark', isDark ? '1' : '0');
+  }
+  (function(){
+    const saved = localStorage.getItem('lucentDark');
+    const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if(saved === '1' || (saved === null && sysDark)) {
+      document.documentElement.classList.add('dark');
+      document.getElementById('darkIcon').textContent = '☀️';
+    }
+  })();
+
+  // Copy install
+  function copyInstall(btn) {
+    const code = `<script src="https://cdn.tailwindcss.com"><\/script>\n<link rel="stylesheet" href="glassui.css">`;
+    navigator.clipboard.writeText(code);
+    btn.textContent = 'Copied!';
+    btn.style.color = '#10b981';
+    setTimeout(() => { btn.textContent = 'Copy'; btn.style.color = ''; }, 2000);
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.scroll-reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
